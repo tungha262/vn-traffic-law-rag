@@ -1,13 +1,8 @@
-# Nguồn dữ liệu pháp luật
+# Data files
 
-Đặt 2 file văn bản gốc (dạng `.txt` UTF-8 hoặc `.docx`) vào thư mục `data/` này với đúng tên sau:
+Put the two legal documents in this folder as UTF-8 `.txt` (or `.docx`) files:
 
-1. **`nd168_2024.txt`** (hoặc `nd168_2024.docx`)  
-   - **Văn bản:** Nghị định số 168/2024/NĐ-CP (hiệu lực 01/01/2025) — Quy định xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ; trừ điểm, phục hồi điểm giấy phép lái xe.
-   - **Nguồn tải:** `vanban.chinhphu.vn` hoặc `vbpl.vn` hoặc `thuvienphapluat.vn`.
+1. `nd168_2024.txt` (or `.docx`) - Decree 168/2024/ND-CP on traffic penalties and license point deductions (effective 01/01/2025).
+2. `luat_36_2024.txt` (or `.docx`) - Law 36/2024/QH15 on road traffic order and safety (effective 01/01/2025).
 
-2. **`luat_36_2024.txt`** (hoặc `luat_36_2024.docx`)  
-   - **Văn bản:** Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15 (hiệu lực 01/01/2025).
-   - **Nguồn tải:** `vanban.chinhphu.vn` hoặc `vbpl.vn` hoặc `thuvienphapluat.vn`.
-
-> **Mẹo:** Tải file `.docx` hoặc copy toàn bộ văn bản dán vào file `.txt` lưu mã hóa **UTF-8** (tránh PDF dạng ảnh scan).
+Both full texts can be copied directly from `vanban.chinhphu.vn`, `vbpl.vn`, or `thuvienphapluat.vn`. Avoid scanned PDFs since the chunker expects plain text.

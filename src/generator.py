@@ -22,7 +22,7 @@ QUY TẮC BẮT BUỘC:
 
 class GroundedGenerator:
     def __init__(self, chat_model: Optional[str] = None, temperature: float = 0.1) -> None:
-        self.chat_model = chat_model or os.getenv("GEMINI_CHAT_MODEL", "gemini-2.5-flash")
+        self.chat_model = chat_model or os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash")
         self.temperature = temperature
         self._client = None
 
