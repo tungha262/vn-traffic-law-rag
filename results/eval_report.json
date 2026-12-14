@@ -1,0 +1,430 @@
+{
+  "corpus_chunks": 600,
+  "retrieval_summary": {
+    "bm25": {
+      "recall@3": 0.8095,
+      "recall@5": 0.9048,
+      "mrr@5": 0.7143,
+      "ndcg@5": 0.7603,
+      "avg_retrieval_ms": 5.3
+    },
+    "dense": {
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.9286,
+      "ndcg@5": 0.9218,
+      "avg_retrieval_ms": 17907.7
+    },
+    "hybrid": {
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 0.873,
+      "ndcg@5": 0.8854,
+      "avg_retrieval_ms": 1700.9
+    }
+  },
+  "retrieval_misses_at_3": {
+    "bm25": [
+      {
+        "id": "q01",
+        "question": "Lái xe ô tô vượt đèn đỏ bị phạt bao nhiêu tiền và bị trừ bao nhiêu điểm bằng lái?",
+        "expected": "nd168_2024 Điều ['6']",
+        "top3_got": [
+          "Luật 36/2024/QH15 - Điều 47",
+          "NĐ 168/2024/NĐ-CP - Điều 36",
+          "NĐ 168/2024/NĐ-CP - Điều 21, Khoản 4"
+        ]
+      },
+      {
+        "id": "q02",
+        "question": "Đi xe máy vượt đèn đỏ phạt mấy triệu và trừ bao nhiêu điểm GPLX?",
+        "expected": "nd168_2024 Điều ['7']",
+        "top3_got": [
+          "Luật 36/2024/QH15 - Điều 27, Khoản 3",
+          "Luật 36/2024/QH15 - Điều 11, Khoản 4",
+          "NĐ 168/2024/NĐ-CP - Điều 36"
+        ]
+      },
+      {
+        "id": "q06",
+        "question": "Đi xe máy không đội mũ bảo hiểm hoặc cài quai không đúng quy cách bị phạt bao nhiêu tiền?",
+        "expected": "nd168_2024 Điều ['7']",
+        "top3_got": [
+          "NĐ 168/2024/NĐ-CP - Điều 9, Khoản 4",
+          "Luật 36/2024/QH15 - Điều 33, Khoản 2",
+          "NĐ 168/2024/NĐ-CP - Điều 12, Khoản 5"
+        ]
+      },
+      {
+        "id": "q11",
+        "question": "Mở cửa xe ô tô không bảo đảm an toàn gây tai nạn giao thông bị phạt bao nhiêu tiền?",
+        "expected": "nd168_2024 Điều ['6']",
+        "top3_got": [
+          "NĐ 168/2024/NĐ-CP - Điều 8, Khoản 8",
+          "Luật 36/2024/QH15 - Điều 19",
+          "NĐ 168/2024/NĐ-CP - Điều 21, Khoản 11"
+        ]
+      }
+    ],
+    "dense": [],
+    "hybrid": []
+  },
+  "llm_benchmark": {
+    "out_of_scope_refusal_rate": 1.0,
+    "in_scope_citation_rate": 0.9524,
+    "median_end_to_end_sec": 2.38,
+    "avg_end_to_end_sec": 8.51,
+    "logs": [
+      {
+        "id": "q01",
+        "question": "Lái xe ô tô vượt đèn đỏ bị phạt bao nhiêu tiền và bị trừ bao nhiêu điểm bằng lái?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 2.38,
+        "top3_sources": [
+          "NĐ 168/2024/NĐ-CP - Điều 6, Khoản 9",
+          "NĐ 168/2024/NĐ-CP - Điều 13, Khoản 13",
+          "NĐ 168/2024/NĐ-CP - Điều 29"
+        ],
+        "answer": "Người điều khiển xe ô tô không chấp hành hiệu lệnh của đèn tín hiệu giao thông (vượt đèn đỏ) sẽ bị phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng [NĐ 168/2024/NĐ-CP - Điều 6, Khoản 9]. \n\nTài liệu pháp luật được cung cấp không có thông tin cụ thể về số điểm trừ giấy phép lái xe đối với hành vi vi phạm này."
+      },
+      {
+        "id": "q02",
+        "question": "Đi xe máy vượt đèn đỏ phạt mấy triệu và trừ bao nhiêu điểm GPLX?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 1.73,
+        "top3_sources": [
+          "NĐ 168/2024/NĐ-CP - Điều 7, Khoản 1",
+          "NĐ 168/2024/NĐ-CP - Điều 7, Khoản 7",
+          "NĐ 168/2024/NĐ-CP - Điều 8, Khoản 7"
+        ],
+        "answer": "Người điều khiển xe mô tô, xe gắn máy (xe máy) không chấp hành hiệu lệnh của đèn tín hiệu giao thông (vượt đèn đỏ) sẽ bị phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng [NĐ 168/2024/NĐ-CP - Điều 7, Khoản 7]. \n\nTài liệu pháp luật được cung cấp không có thông tin về số điểm trừ Giấy phép lái xe (GPLX) đối với hành vi này."
+      },
+      {
+        "id": "q03",
+        "question": "Người lái xe ô tô có nồng độ cồn vượt quá 0,25 đến 0,4 miligam/1 lít khí thở bị phạt thế nào?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 56.94,
+        "top3_sources": [
+          "NĐ 168/2024/NĐ-CP - Điều 7, Khoản 8",
+          "NĐ 168/2024/NĐ-CP - Điều 6, Khoản 11",
+          "NĐ 168/2024/NĐ-CP - Điều 6, Khoản 9"
+        ],
+        "answer": "Người điều khiển xe ô tô mà trong máu hoặc hơi thở có nồng độ cồn vượt quá 0,25 miligam đến 0,4 miligam/1 lít khí thở sẽ bị phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng [NĐ 168/2024/NĐ-CP - Điều 6, Khoản 9, Điểm a]. \n\n*(Lưu ý: Tài liệu pháp luật được cung cấp chưa có thông tin về số điểm trừ Giấy phép lái xe đối với hành vi này).*"
+      },
+      {
+        "id": "q04",
+        "question": "Uống bia xong chạy xe máy có nồng độ cồn chưa vượt quá 0,25 mg/lít khí thở thì phạt bao nhiêu?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 1.43,
+        "top3_sources": [
+          "NĐ 168/2024/NĐ-CP - Điều 7, Khoản 8",
+          "NĐ 168/2024/NĐ-CP - Điều 7, Khoản 6",
+          "NĐ 168/2024/NĐ-CP - Điều 8, Khoản 7"
+        ],
+        "answer": "Người điều khiển xe mô tô, xe gắn máy vi phạm quy định về nồng độ cồn nhưng chưa vượt quá 0,25 miligam/1 lít khí thở bị phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng [NĐ 168/2024/NĐ-CP - Điều 7, Khoản 6]."
+      },
+      {
+        "id": "q05",
+        "question": "Lái xe ô tô đi ngược chiều trên đường cao tốc bị xử phạt như thế nào?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 1.53,
+        "top3_sources": [
+          "NĐ 168/2024/NĐ-CP - Điều 7, Khoản 7",
+          "NĐ 168/2024/NĐ-CP - Điều 6, Khoản 11",
+          "NĐ 168/2024/NĐ-CP - Điều 6, Khoản 5"
+        ],
+        "answer": "Người điều khiển xe ô tô đi ngược chiều trên đường cao tốc sẽ bị phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng [NĐ 168/2024/NĐ-CP - Điều 6, Khoản 11]. \n\n*Lưu ý: Tài liệu pháp luật được cung cấp chưa có thông tin về số điểm trừ Giấy phép lái xe đối với hành vi này.*"
+      },
+      {
+        "id": "q06",
+        "question": "Đi xe máy không đội mũ bảo hiểm hoặc cài quai không đúng quy cách bị phạt bao nhiêu tiền?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 3.26,
+        "top3_sources": [
+          "NĐ 168/2024/NĐ-CP - Điều 12, Khoản 5",
+          "NĐ 168/2024/NĐ-CP - Điều 7, Khoản 2",
+          "Luật 36/2024/QH15 - Điều 33, Khoản 2"
+        ],
+        "answer": "Người điều khiển xe mô tô, xe gắn máy không đội mũ bảo hiểm hoặc đội mũ bảo hiểm không cài quai đúng quy cách khi tham gia giao thông bị phạt tiền từ 400.000 đồng đến 600.000 đồng [NĐ 168/2024/NĐ-CP - Điều 7, Khoản 2, Điểm h].\n\nNgười được chở trên xe mô tô, xe gắn máy không đội mũ bảo hiểm hoặc đội mũ bảo hiểm không cài quai đúng quy cách bị phạt tiền từ 400.000 đồng đến 600.000 đồng [NĐ 168/2024/NĐ-CP - Điều 12, Khoản 5, Điểm b]."
+      },
+      {
+        "id": "q07",
+        "question": "Đang lái xe ô tô mà cầm và sử dụng điện thoại bằng tay bị phạt bao nhiêu tiền?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 3.29,
+        "top3_sources": [
+          "Luật 36/2024/QH15 - Điều 9, Khoản 6",
+          "NĐ 168/2024/NĐ-CP - Điều 6, Khoản 5",
+          "NĐ 168/2024/NĐ-CP - Điều 7, Khoản 4"
+        ],
+        "answer": "Người điều khiển xe ô tô dùng tay cầm và sử dụng điện thoại hoặc các thiết bị điện tử khác khi đang điều khiển phương tiện tham gia giao thông trên đường bộ bị phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng [NĐ 168/2024/NĐ-CP - Điều 6, Khoản 5, Điểm h]."
+      },
+      {
+        "id": "q08",
+        "question": "Chạy xe máy đi ngược chiều trên đường một chiều hoặc đi lên vỉa hè phạt bao nhiêu?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 8.41,
+        "top3_sources": [
+          "NĐ 168/2024/NĐ-CP - Điều 7, Khoản 7",
+          "NĐ 168/2024/NĐ-CP - Điều 8, Khoản 7",
+          "NĐ 168/2024/NĐ-CP - Điều 7, Khoản 10"
+        ],
+        "answer": "Người điều khiển xe mô tô, xe gắn máy (xe máy) đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” hoặc điều khiển xe đi trên vỉa hè (trừ trường hợp điều khiển xe đi qua vỉa hè để vào nhà, cơ quan) bị phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng [NĐ 168/2024/NĐ-CP - Điều 7, Khoản 7]."
+      },
+      {
+        "id": "q09",
+        "question": "Người đi xe đạp vượt đèn đỏ hoặc có nồng độ cồn bị phạt bao nhiêu tiền?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 18.64,
+        "top3_sources": [
+          "NĐ 168/2024/NĐ-CP - Điều 9, Khoản 3",
+          "NĐ 168/2024/NĐ-CP - Điều 9, Khoản 4",
+          "NĐ 168/2024/NĐ-CP - Điều 9, Khoản 1"
+        ],
+        "answer": "Người điều khiển xe đạp vi phạm các lỗi sau sẽ bị xử phạt:\n\n1. **Vượt đèn đỏ** (không chấp hành hiệu lệnh của đèn tín hiệu giao thông): Phạt tiền từ 150.000 đồng đến 250.000 đồng [NĐ 168/2024/NĐ-CP - Điều 9, Khoản 2 điểm đ].\n\n2. **Có nồng độ cồn**:\n   - Chưa vượt quá 50 miligam/100 mililít máu hoặc chưa vượt quá 0,25 miligam/1 lít khí thở: Phạt tiền từ 100.000 đồng đến 200.000 đồng [NĐ 168/2024/NĐ-CP - Điều 9, Khoản 1 điểm p].\n   - Vượt quá 50 miligam đến 80 miligam/100 mililít máu hoặc vượt quá 0,25 miligam đến 0,4 miligam/1 lít khí thở: Phạt tiền từ 300.000 đồng đến 400.000 đồng [NĐ 168/2024/NĐ-CP - Điều 9, Khoản 3 điểm d].\n   - Vượt quá 80 miligam/100 mililít máu hoặc vượt quá 0,4 miligam/1 lít khí thở: Phạt tiền từ 400.000 đồng đến 600.000 đồng [NĐ 168/2024/NĐ-CP - Điều 9, Khoản 4 điểm b]."
+      },
+      {
+        "id": "q10",
+        "question": "Người đi bộ đi vào đường cao tốc hoặc không chấp hành hiệu lệnh đèn tín hiệu bị phạt bao nhiêu?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 4.09,
+        "top3_sources": [
+          "NĐ 168/2024/NĐ-CP - Điều 10",
+          "NĐ 168/2024/NĐ-CP - Điều 7, Khoản 7",
+          "NĐ 168/2024/NĐ-CP - Điều 11"
+        ],
+        "answer": "Đối với hành vi vi phạm của người đi bộ, mức phạt được quy định như sau:\n\n- Người đi bộ đi vào đường cao tốc bị phạt tiền từ 400.000 đồng đến 600.000 đồng [NĐ 168/2024/NĐ-CP - Điều 10, Khoản 2].\n- Người đi bộ không chấp hành hiệu lệnh hoặc chỉ dẫn của đèn tín hiệu bị phạt tiền từ 150.000 đồng đến 250.000 đồng [NĐ 168/2024/NĐ-CP - Điều 10, Khoản 1]."
+      },
+      {
+        "id": "q11",
+        "question": "Mở cửa xe ô tô không bảo đảm an toàn gây tai nạn giao thông bị phạt bao nhiêu tiền?",
+        "expected_refusal": false,
+        "refused": true,
+        "has_citation": false,
+        "latency_sec": 1.02,
+        "top3_sources": [
+          "Luật 36/2024/QH15 - Điều 19",
+          "NĐ 168/2024/NĐ-CP - Điều 21, Khoản 1",
+          "NĐ 168/2024/NĐ-CP - Điều 6, Khoản 10"
+        ],
+        "answer": "Tài liệu pháp luật được cung cấp không có thông tin về câu hỏi này."
+      },
+      {
+        "id": "q12",
+        "question": "Chạy xe máy mà không có giấy phép lái xe hoặc không mang theo đăng ký xe bị phạt thế nào?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 1.93,
+        "top3_sources": [
+          "NĐ 168/2024/NĐ-CP - Điều 18, Khoản 2",
+          "NĐ 168/2024/NĐ-CP - Điều 14, Khoản 2",
+          "NĐ 168/2024/NĐ-CP - Điều 18, Khoản 3"
+        ],
+        "answer": "Tài liệu pháp luật được cung cấp không có thông tin về mức phạt đối với người điều khiển xe mô tô, xe gắn máy khi \"không có giấy phép lái xe\" [NĐ 168/2024/NĐ-CP].\n\nĐối với hành vi liên quan đến đăng ký xe và giấy phép lái xe của xe mô tô, xe gắn máy (áp dụng với xe kinh doanh vận tải hoặc theo quy định cụ thể), tài liệu quy định:\n- Phạt tiền từ 200.000 đồng đến 300.000 đồng đối với người điều khiển xe mô tô, xe gắn máy kinh doanh vận tải không mang theo chứng nhận đăng ký xe [NĐ 168/2024/NĐ-CP - Điều 18, Khoản 2c] hoặc không mang theo giấy phép lái xe (đối với xe kinh doanh vận tải, trừ một số trường hợp) [NĐ 168/2024/NĐ-CP - Điều 18, Khoản 2d].\n- Phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng đối với hành vi điều khiển xe không có chứng nhận đăng ký xe [NĐ 168/2024/NĐ-CP - Điều 14, Khoản 2a]."
+      },
+      {
+        "id": "q13",
+        "question": "Thủ tục phục hồi điểm giấy phép lái xe khi bị trừ hết 12 điểm được quy định như thế nào?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 2.67,
+        "top3_sources": [
+          "NĐ 168/2024/NĐ-CP - Điều 51, Khoản 2",
+          "Luật 36/2024/QH15 - Điều 58",
+          "NĐ 168/2024/NĐ-CP - Điều 51, Khoản 3"
+        ],
+        "answer": "Thủ tục phục hồi điểm giấy phép lái xe đối với trường hợp giấy phép lái xe bị trừ hết điểm được quy định như sau:\n\n1. Người có giấy phép lái xe bị trừ hết điểm tham gia kiểm tra nội dung kiến thức pháp luật về trật tự, an toàn giao thông đường bộ và đạt yêu cầu [NĐ 168/2024/NĐ-CP - Điều 51, Khoản 3].\n2. Kết quả kiểm tra được cập nhật vào phần mềm kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ và đồng bộ dữ liệu với Cơ sở dữ liệu về xử lý vi phạm hành chính về trật tự, an toàn giao thông đường bộ. Dữ liệu điểm giấy phép lái xe sẽ được phục hồi đủ 12 điểm và cập nhật tự động trong cơ sở dữ liệu này [NĐ 168/2024/NĐ-CP - Điều 51, Khoản 3].\n3. Ngay sau khi dữ liệu điểm được phục hồi đủ 12 điểm, người có thẩm quyền sẽ thông báo cho người được phục hồi điểm giấy phép lái xe biết [NĐ 168/2024/NĐ-CP - Điều 51, Khoản 3].\n4. Việc thông báo phục hồi điểm được thực hiện bằng văn bản theo mẫu quy định của Bộ trưởng Bộ Công an (giao trực tiếp, gửi qua dịch vụ bưu chính) hoặc bằng phương thức điện tử thông qua tài khoản của công dân đăng ký trên Cổng dịch vụ công, Ứng dụng giao thông trên thiết bị di động [NĐ 168/2024/NĐ-CP - Điều 51, Khoản 3].\n5. Đồng thời, cơ quan chức năng cập nhật thông tin về giấy phép lái xe được phục hồi điểm trên Trang thông tin điện tử của Cục Cảnh sát giao thông; hoặc cập nhật trạng thái phục hồi điểm trong căn cước điện tử, tài khoản định danh điện tử trên ứng dụng định danh quốc gia đối với trường hợp giấy phép lái xe thể hiện dưới hình thức thông điệp dữ liệu [NĐ 168/2024/NĐ-CP - Điều 51, Khoản 3]."
+      },
+      {
+        "id": "q14",
+        "question": "Bằng lái xe hạng A1 và hạng A theo Luật Trật tự, an toàn giao thông đường bộ 2024 được lái những loại xe nào?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 1.84,
+        "top3_sources": [
+          "Luật 36/2024/QH15 - Điều 57, Khoản 1",
+          "Luật 36/2024/QH15 - Điều 89, Khoản 2",
+          "Luật 36/2024/QH15 - Điều 57, Khoản 2"
+        ],
+        "answer": "Theo Luật Trật tự, an toàn giao thông đường bộ 2024 (Luật 36/2024/QH15), các loại giấy phép lái xe được quy định như sau:\n\n- **Giấy phép lái xe hạng A1:** Cấp cho người lái xe mô tô hai bánh có dung tích xi-lanh đến 125 cm3 hoặc có công suất động cơ điện đến 11 kW [Luật 36/2024/QH15 - Điều 57, Khoản 1 điểm a].\n- **Giấy phép lái xe hạng A:** Cấp cho người lái xe mô tô hai bánh có dung tích xi-lanh trên 125 cm3 hoặc có công suất động cơ điện trên 11 kW và các loại xe quy định cho giấy phép lái xe hạng A1 [Luật 36/2024/QH15 - Điều 57, Khoản 1 điểm b]."
+      },
+      {
+        "id": "q15",
+        "question": "Bằng lái xe hạng B mới được điều khiển xe ô tô chở tối đa bao nhiêu chỗ ngồi?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 1.55,
+        "top3_sources": [
+          "Luật 36/2024/QH15 - Điều 57, Khoản 1",
+          "Luật 36/2024/QH15 - Điều 57, Khoản 4",
+          "Luật 36/2024/QH15 - Điều 57, Khoản 1"
+        ],
+        "answer": "Bằng lái xe hạng B được điều khiển xe ô tô chở người đến 08 chỗ (không kể chỗ của người lái xe) [Luật 36/2024/QH15 - Điều 57, Khoản 1]."
+      },
+      {
+        "id": "q16",
+        "question": "Mỗi giấy phép lái xe có bao nhiêu điểm và điều kiện để được phục hồi đủ điểm sau 12 tháng là gì?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 68.89,
+        "top3_sources": [
+          "Luật 36/2024/QH15 - Điều 58",
+          "NĐ 168/2024/NĐ-CP - Điều 51, Khoản 2",
+          "NĐ 168/2024/NĐ-CP - Điều 51, Khoản 3"
+        ],
+        "answer": "- Mỗi giấy phép lái xe bao gồm 12 điểm [Luật 36/2024/QH15 - Điều 58, Khoản 1].\n- Điều kiện để được phục hồi đủ 12 điểm sau 12 tháng: Giấy phép lái xe chưa bị trừ hết điểm và không bị trừ điểm trong thời hạn 12 tháng từ ngày bị trừ điểm gần nhất [Luật 36/2024/QH15 - Điều 58, Khoản 2]."
+      },
+      {
+        "id": "q17",
+        "question": "Bao nhiêu tuổi thì được phép lái xe gắn máy dưới 50cc và bao nhiêu tuổi được thi bằng lái xe ô tô hạng B?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 1.66,
+        "top3_sources": [
+          "Luật 36/2024/QH15 - Điều 59",
+          "Luật 36/2024/QH15 - Điều 89, Khoản 2",
+          "Luật 36/2024/QH15 - Điều 57, Khoản 1"
+        ],
+        "answer": "- Người **đủ 16 tuổi trở lên** được điều khiển xe gắn máy [Luật 36/2024/QH15 - Điều 59, Khoản 1].\n- Người **đủ 18 tuổi trở lên** được cấp giấy phép lái xe hạng B [Luật 36/2024/QH15 - Điều 59, Khoản 1]."
+      },
+      {
+        "id": "q18",
+        "question": "Khi đi đến nơi đường giao nhau có báo hiệu đi theo vòng xuyến thì phải nhường đường cho xe đi từ bên nào?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 1.32,
+        "top3_sources": [
+          "Luật 36/2024/QH15 - Điều 22",
+          "Luật 36/2024/QH15 - Điều 17",
+          "Luật 36/2024/QH15 - Điều 27, Khoản 2"
+        ],
+        "answer": "Tại nơi đường giao nhau có báo hiệu đi theo vòng xuyến, phải nhường đường cho xe đi đến từ bên trái [Luật 36/2024/QH15 - Điều 22, Khoản 3]."
+      },
+      {
+        "id": "q19",
+        "question": "Quy định về thiết bị an toàn cho trẻ em khi chở trẻ em dưới 10 tuổi trên xe ô tô là gì?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 2.15,
+        "top3_sources": [
+          "Luật 36/2024/QH15 - Điều 10",
+          "Luật 36/2024/QH15 - Điều 46, Khoản 2",
+          "Luật 36/2024/QH15 - Điều 46, Khoản 1"
+        ],
+        "answer": "Quy định về thiết bị an toàn cho trẻ em khi chở trẻ em dưới 10 tuổi trên xe ô tô như sau:\n\n- Khi chở trẻ em dưới 10 tuổi và chiều cao dưới 1,35 mét trên xe ô tô, người lái xe phải sử dụng, hướng dẫn sử dụng thiết bị an toàn phù hợp cho trẻ em [Luật 36/2024/QH15 - Điều 10, Khoản 3].\n- Thiết bị an toàn cho trẻ em là thiết bị có đủ khả năng bảo đảm an toàn cho trẻ em ở tư thế ngồi hoặc nằm trên xe ô tô, được thiết kế để giảm nguy cơ chấn thương cho người dùng trong trường hợp xảy ra va chạm hoặc xe ô tô giảm tốc độ đột ngột, bằng cách hạn chế sự di chuyển của cơ thể trẻ em [Luật 36/2024/QH15 - Điều 2, Khoản 13]."
+      },
+      {
+        "id": "q20",
+        "question": "Các hành vi nào bị nghiêm cấm tuyệt đối khi tham gia giao thông đường bộ, bao gồm quy định về nồng độ cồn?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 2.15,
+        "top3_sources": [
+          "Luật 36/2024/QH15 - Điều 9, Khoản 2",
+          "NĐ 168/2024/NĐ-CP - Điều 6, Khoản 11",
+          "NĐ 168/2024/NĐ-CP - Điều 8, Khoản 9"
+        ],
+        "answer": "Các hành vi bị nghiêm cấm khi tham gia giao thông đường bộ bao gồm:\n1. Điều khiển xe cơ giới tham gia giao thông đường bộ không có giấy phép lái xe theo quy định của pháp luật; điều khiển xe máy chuyên dùng tham gia giao thông đường bộ không có giấy phép lái xe hoặc chứng chỉ bồi dưỡng kiến thức pháp luật về giao thông đường bộ, bằng hoặc chứng chỉ điều khiển xe máy chuyên dùng [Luật 36/2024/QH15 - Điều 9, Khoản 1].\n2. Điều khiển phương tiện tham gia giao thông đường bộ mà trong máu hoặc hơi thở có nồng độ cồn [Luật 36/2024/QH15 - Điều 9, Khoản 2]."
+      },
+      {
+        "id": "q21",
+        "question": "Xe nào được quyền ưu tiên đi trước qua nơi giao nhau và thứ tự ưu tiên như thế nào?",
+        "expected_refusal": false,
+        "refused": false,
+        "has_citation": true,
+        "latency_sec": 4.82,
+        "top3_sources": [
+          "Luật 36/2024/QH15 - Điều 27, Khoản 2",
+          "Luật 36/2024/QH15 - Điều 22",
+          "Luật 36/2024/QH15 - Điều 2, Khoản 4"
+        ],
+        "answer": "Các xe ưu tiên được quyền đi trước xe khác khi qua đường giao nhau từ bất kỳ hướng nào tới theo thứ tự ưu tiên từ trên xuống dưới như sau [Luật 36/2024/QH15 - Điều 27, Khoản 2]:\n\na) Xe chữa cháy của Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ và xe chữa cháy của các lực lượng khác được huy động đi làm nhiệm vụ chữa cháy [Luật 36/2024/QH15 - Điều 27, Khoản 2 điểm a];\nb) Xe của lực lượng quân sự, công an, kiểm sát đi làm nhiệm vụ khẩn cấp; đoàn xe có xe Cảnh sát giao thông dẫn đường [Luật 36/2024/QH15 - Điều 27, Khoản 2 điểm b];\nc) Xe cứu thương đi làm nhiệm vụ cấp cứu [Luật 36/2024/QH15 - Điều 27, Khoản 2 điểm c];\nd) Xe hộ đê đi làm nhiệm vụ; xe đi làm nhiệm vụ cứu nạn, cứu hộ, khắc phục sự cố thiên tai, dịch bệnh hoặc xe đi làm nhiệm vụ trong tình trạng khẩn cấp theo quy định của pháp luật [Luật 36/2024/QH15 - Điều 27, Khoản 2 điểm d];\nđ) Đoàn xe tang [Luật 36/2024/QH15 - Điều 27, Khoản 2 điểm đ]."
+      },
+      {
+        "id": "q22",
+        "question": "Mức phạt vượt đèn đỏ ở Mỹ hiện nay là bao nhiêu đô la?",
+        "expected_refusal": true,
+        "refused": true,
+        "has_citation": false,
+        "latency_sec": 3.26,
+        "top3_sources": [
+          "NĐ 168/2024/NĐ-CP - Điều 8, Khoản 4",
+          "NĐ 168/2024/NĐ-CP - Điều 32, Khoản 5",
+          "NĐ 168/2024/NĐ-CP - Điều 9, Khoản 1"
+        ],
+        "answer": "Tài liệu pháp luật được cung cấp không có thông tin về câu hỏi này."
+      },
+      {
+        "id": "q23",
+        "question": "Giá bán xe ô tô điện VinFast VF 3 mới nhất năm 2026 là bao nhiêu?",
+        "expected_refusal": true,
+        "refused": true,
+        "has_citation": false,
+        "latency_sec": 9.93,
+        "top3_sources": [
+          "Luật 36/2024/QH15 - Điều 88",
+          "NĐ 168/2024/NĐ-CP - Điều 53",
+          "Luật 36/2024/QH15 - Điều 37"
+        ],
+        "answer": "Tài liệu pháp luật được cung cấp không có thông tin về câu hỏi này."
+      },
+      {
+        "id": "q24",
+        "question": "Thủ tục làm hộ chiếu gắn chip online cần chuẩn bị những giấy tờ gì?",
+        "expected_refusal": true,
+        "refused": true,
+        "has_citation": false,
+        "latency_sec": 1.74,
+        "top3_sources": [
+          "NĐ 168/2024/NĐ-CP - Điều 32, Khoản 19",
+          "Luật 36/2024/QH15 - Điều 56, Khoản 3",
+          "Luật 36/2024/QH15 - Điều 56, Khoản 1"
+        ],
+        "answer": "Tài liệu pháp luật được cung cấp không có thông tin về câu hỏi này."
+      },
+      {
+        "id": "q25",
+        "question": "Lãi suất vay mua xe ô tô trả góp tại ngân hàng Vietcombank hiện tại là bao nhiêu phần trăm?",
+        "expected_refusal": true,
+        "refused": true,
+        "has_citation": false,
+        "latency_sec": 6.16,
+        "top3_sources": [
+          "Luật 36/2024/QH15 - Điều 37",
+          "Luật 36/2024/QH15 - Điều 34, Khoản 1",
+          "NĐ 168/2024/NĐ-CP - Điều 18, Khoản 3"
+        ],
+        "answer": "Tài liệu pháp luật được cung cấp không có thông tin về câu hỏi này."
+      }
+    ]
+  }
+}
