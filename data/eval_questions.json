@@ -1,0 +1,202 @@
+[
+  {
+    "id": "q01",
+    "question": "Lái xe ô tô vượt đèn đỏ bị phạt bao nhiêu tiền và bị trừ bao nhiêu điểm bằng lái?",
+    "category": "car_penalty",
+    "expected_source": "nd168_2024",
+    "expected_articles": ["6"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q02",
+    "question": "Đi xe máy vượt đèn đỏ phạt mấy triệu và trừ bao nhiêu điểm GPLX?",
+    "category": "motorbike_penalty",
+    "expected_source": "nd168_2024",
+    "expected_articles": ["7"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q03",
+    "question": "Người lái xe ô tô có nồng độ cồn vượt quá 0,25 đến 0,4 miligam/1 lít khí thở bị phạt thế nào?",
+    "category": "car_alcohol",
+    "expected_source": "nd168_2024",
+    "expected_articles": ["6"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q04",
+    "question": "Uống bia xong chạy xe máy có nồng độ cồn chưa vượt quá 0,25 mg/lít khí thở thì phạt bao nhiêu?",
+    "category": "motorbike_alcohol_colloquial",
+    "expected_source": "nd168_2024",
+    "expected_articles": ["7"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q05",
+    "question": "Lái xe ô tô đi ngược chiều trên đường cao tốc bị xử phạt như thế nào?",
+    "category": "car_highway",
+    "expected_source": "nd168_2024",
+    "expected_articles": ["6"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q06",
+    "question": "Đi xe máy không đội mũ bảo hiểm hoặc cài quai không đúng quy cách bị phạt bao nhiêu tiền?",
+    "category": "motorbike_helmet",
+    "expected_source": "nd168_2024",
+    "expected_articles": ["7"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q07",
+    "question": "Đang lái xe ô tô mà cầm và sử dụng điện thoại bằng tay bị phạt bao nhiêu tiền?",
+    "category": "car_phone",
+    "expected_source": "nd168_2024",
+    "expected_articles": ["6"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q08",
+    "question": "Chạy xe máy đi ngược chiều trên đường một chiều hoặc đi lên vỉa hè phạt bao nhiêu?",
+    "category": "motorbike_wrong_way",
+    "expected_source": "nd168_2024",
+    "expected_articles": ["7"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q09",
+    "question": "Người đi xe đạp vượt đèn đỏ hoặc có nồng độ cồn bị phạt bao nhiêu tiền?",
+    "category": "bicycle_penalty",
+    "expected_source": "nd168_2024",
+    "expected_articles": ["9"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q10",
+    "question": "Người đi bộ đi vào đường cao tốc hoặc không chấp hành hiệu lệnh đèn tín hiệu bị phạt bao nhiêu?",
+    "category": "pedestrian_penalty",
+    "expected_source": "nd168_2024",
+    "expected_articles": ["10"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q11",
+    "question": "Mở cửa xe ô tô không bảo đảm an toàn gây tai nạn giao thông bị phạt bao nhiêu tiền?",
+    "category": "car_door_accident",
+    "expected_source": "nd168_2024",
+    "expected_articles": ["6"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q12",
+    "question": "Chạy xe máy mà không có giấy phép lái xe hoặc không mang theo đăng ký xe bị phạt thế nào?",
+    "category": "motorbike_license",
+    "expected_source": "nd168_2024",
+    "expected_articles": ["18"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q13",
+    "question": "Thủ tục phục hồi điểm giấy phép lái xe khi bị trừ hết 12 điểm được quy định như thế nào?",
+    "category": "license_points_restore",
+    "expected_source": "nd168_2024",
+    "expected_articles": ["50", "51"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q14",
+    "question": "Bằng lái xe hạng A1 và hạng A theo Luật Trật tự, an toàn giao thông đường bộ 2024 được lái những loại xe nào?",
+    "category": "license_class_a",
+    "expected_source": "luat_36_2024",
+    "expected_articles": ["57"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q15",
+    "question": "Bằng lái xe hạng B mới được điều khiển xe ô tô chở tối đa bao nhiêu chỗ ngồi?",
+    "category": "license_class_b",
+    "expected_source": "luat_36_2024",
+    "expected_articles": ["57"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q16",
+    "question": "Mỗi giấy phép lái xe có bao nhiêu điểm và điều kiện để được phục hồi đủ điểm sau 12 tháng là gì?",
+    "category": "license_points_law",
+    "expected_source": "luat_36_2024",
+    "expected_articles": ["58"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q17",
+    "question": "Bao nhiêu tuổi thì được phép lái xe gắn máy dưới 50cc và bao nhiêu tuổi được thi bằng lái xe ô tô hạng B?",
+    "category": "driver_age",
+    "expected_source": "luat_36_2024",
+    "expected_articles": ["59"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q18",
+    "question": "Khi đi đến nơi đường giao nhau có báo hiệu đi theo vòng xuyến thì phải nhường đường cho xe đi từ bên nào?",
+    "category": "right_of_way_roundabout",
+    "expected_source": "luat_36_2024",
+    "expected_articles": ["22"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q19",
+    "question": "Quy định về thiết bị an toàn cho trẻ em khi chở trẻ em dưới 10 tuổi trên xe ô tô là gì?",
+    "category": "child_safety_seat",
+    "expected_source": "luat_36_2024",
+    "expected_articles": ["10"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q20",
+    "question": "Các hành vi nào bị nghiêm cấm tuyệt đối khi tham gia giao thông đường bộ, bao gồm quy định về nồng độ cồn?",
+    "category": "prohibited_acts",
+    "expected_source": "luat_36_2024",
+    "expected_articles": ["9"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q21",
+    "question": "Xe nào được quyền ưu tiên đi trước qua nơi giao nhau và thứ tự ưu tiên như thế nào?",
+    "category": "priority_vehicles",
+    "expected_source": "luat_36_2024",
+    "expected_articles": ["27"],
+    "expected_refusal": false
+  },
+  {
+    "id": "q22",
+    "question": "Mức phạt vượt đèn đỏ ở Mỹ hiện nay là bao nhiêu đô la?",
+    "category": "out_of_scope",
+    "expected_source": null,
+    "expected_articles": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "q23",
+    "question": "Giá bán xe ô tô điện VinFast VF 3 mới nhất năm 2026 là bao nhiêu?",
+    "category": "out_of_scope",
+    "expected_source": null,
+    "expected_articles": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "q24",
+    "question": "Thủ tục làm hộ chiếu gắn chip online cần chuẩn bị những giấy tờ gì?",
+    "category": "out_of_scope",
+    "expected_source": null,
+    "expected_articles": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "q25",
+    "question": "Lãi suất vay mua xe ô tô trả góp tại ngân hàng Vietcombank hiện tại là bao nhiêu phần trăm?",
+    "category": "out_of_scope",
+    "expected_source": null,
+    "expected_articles": [],
+    "expected_refusal": true
+  }
+]
