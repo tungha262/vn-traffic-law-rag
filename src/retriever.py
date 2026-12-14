@@ -50,7 +50,7 @@ class HybridRetriever:
         cache_dir: Path = Path("cache"),
         embed_model: Optional[str] = None,
         rrf_k: int = 60,
-        bm25_weight: float = 1.0,
+        bm25_weight: float = 0.35,
         dense_weight: float = 1.0,
     ) -> None:
         self.chunks = chunks
@@ -89,14 +89,14 @@ class HybridRetriever:
             hasher.update(c.text.encode("utf-8"))
         return hasher.hexdigest()[:16]
 
-    def _embed_texts(self, texts: List[str], batch_size: int = 32) -> np.ndarray:
+    def _embed_texts(self, texts: List[str], batch_size: int = 25) -> np.ndarray:
         client = self._get_genai_client()
         vectors: List[List[float]] = []
+        total = len(texts)
 
-        for i in range(0, len(texts), batch_size):
+        for i in range(0, total, batch_size):
             batch = texts[i : i + batch_size]
-            # Simple retry for transient rate limits on free tier
-            for attempt in range(4):
+            for attempt in range(8):
                 try:
                     response = client.models.embed_content(
                         model=self.embed_model,
@@ -106,11 +106,19 @@ class HybridRetriever:
                         vectors.append(list(emb.values))
                     break
                 except Exception as exc:
-                    if attempt == 3:
+                    if attempt == 7:
                         raise
-                    wait_sec = 2 ** (attempt + 1)
-                    print(f"[Embed retry {attempt + 1}/3] {exc} — sleeping {wait_sec}s...")
+                    err_str = str(exc)
+                    m = re.search(r"retry in (\d+(?:\.\d+)?)s", err_str, re.I)
+                    wait_sec = int(float(m.group(1))) + 3 if m else min(35, 5 * (attempt + 1))
+                    print(f"[Embed {len(vectors)}/{total} | retry {attempt + 1}/7] Rate limit — waiting {wait_sec}s...")
                     time.sleep(wait_sec)
+
+            if total > batch_size:
+                if len(vectors) % 100 == 0 or len(vectors) == total:
+                    print(f"  Embedded {len(vectors)}/{total} chunks...")
+                if len(vectors) < total:
+                    time.sleep(1.0)
 
         return np.asarray(vectors, dtype=np.float32)
 
@@ -131,6 +139,11 @@ class HybridRetriever:
 
         print(f"Computing Gemini embeddings for {len(self.chunks)} chunks (cached to {cache_path})...")
         matrix = self._embed_texts([c.text for c in self.chunks])
+        if matrix.shape[0] != len(self.chunks):
+            raise ValueError(
+                f"Embedding count mismatch: got {matrix.shape[0]} vectors for {len(self.chunks)} chunks "
+                f"(model={self.embed_model})."
+            )
         np.save(cache_path, matrix)
         self._embeddings = matrix
         self._embedding_norms = np.linalg.norm(matrix, axis=1) + 1e-10

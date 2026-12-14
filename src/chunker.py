@@ -55,8 +55,10 @@ def read_document_text(path: Path) -> str:
 
 
 def normalize_text(raw: str) -> str:
-    """Clean Windows line endings and redundant whitespace without breaking structure."""
-    text = raw.replace("\r\n", "\n").replace("\r", "\n")
+    """Clean invisible Unicode characters, line endings, and redundant whitespace."""
+    # Strip zero-width spaces / BOM that can break Article heading regexes
+    text = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", raw)
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.split("\n")]
     cleaned = "\n".join(line for line in lines if line)
     return cleaned

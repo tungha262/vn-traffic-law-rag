@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import re
+import time
 from typing import List, Optional
 
 from src.retriever import RetrievedChunk
@@ -13,16 +15,23 @@ SYSTEM_PROMPT = f"""Bạn là trợ lý tra cứu Luật Giao thông Đường b
 
 QUY TẮC BẮT BUỘC:
 1. CHỈ trả lời dựa trên các đoạn văn bản pháp luật được cung cấp trong phần NGỮ CẢNH bên dưới. Tuyệt đối KHÔNG dùng kiến thức bên ngoài hay tự suy đoán con số.
-2. Phân biệt thật kỹ loại phương tiện (xe ô tô vs. xe mô tô/xe gắn máy vs. xe đạp) và mức phạt/số điểm trừ GPLX.
-3. Mọi thông tin mức phạt, quy định đều PHẢI kèm trích dẫn nguồn ngay trong câu theo định dạng [Tên văn bản - Điều X, Khoản Y].
-4. Nếu NGỮ CẢNH không chứa thông tin đủ để trả lời câu hỏi, hãy trả lời chính xác câu sau và không giải thích thêm:
+2. Cho phép đối chiếu cách gọi thông thường của người dân với thuật ngữ pháp lý tương đương có trong NGỮ CẢNH (ví dụ: "vượt đèn đỏ" tương ứng với "không chấp hành hiệu lệnh của đèn tín hiệu giao thông", "uống bia/rượu" tương ứng với "có nồng độ cồn"). Nếu NGỮ CẢNH có thông tin một phần (ví dụ có mức phạt tiền nhưng chưa có số điểm trừ GPLX), hãy trả lời chính xác phần có trong NGỮ CẢNH và nêu rõ phần chưa có thông tin.
+3. Phân biệt thật kỹ loại phương tiện (xe ô tô vs. xe mô tô/xe gắn máy vs. xe đạp) và mức phạt/số điểm trừ GPLX.
+4. Mọi thông tin mức phạt, quy định đều PHẢI kèm trích dẫn nguồn ngay trong câu theo định dạng [Tên văn bản - Điều X, Khoản Y].
+5. Nếu NGỮ CẢNH hoàn toàn không chứa thông tin liên quan đến câu hỏi, hãy trả lời chính xác câu sau và không giải thích thêm:
    "{REFUSAL_PHRASE}"
-5. Trả lời ngắn gọn, rõ ràng bằng tiếng Việt."""
+6. Trả lời ngắn gọn, rõ ràng bằng tiếng Việt."""
 
 
 class GroundedGenerator:
-    def __init__(self, chat_model: Optional[str] = None, temperature: float = 0.1) -> None:
-        self.chat_model = chat_model or os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash")
+    def __init__(
+        self,
+        chat_model: Optional[str] = None,
+        fallback_model: str = "gemini-2.5-flash",
+        temperature: float = 0.1,
+    ) -> None:
+        self.chat_model = chat_model or os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash-lite")
+        self.fallback_model = fallback_model
         self.temperature = temperature
         self._client = None
 
@@ -52,12 +61,34 @@ class GroundedGenerator:
         context = self.build_context(retrieved)
         user_prompt = f"NGỮ CẢNH PHÁP LUẬT:\n{context}\n\nCÂU HỎI: {question}\n\nTRẢ LỜI:"
 
-        response = client.models.generate_content(
-            model=self.chat_model,
-            contents=user_prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
-                temperature=self.temperature,
-            ),
-        )
-        return (response.text or "").strip()
+        models_to_try = [self.chat_model]
+        if self.fallback_model and self.fallback_model != self.chat_model:
+            models_to_try.append(self.fallback_model)
+
+        last_err: Optional[Exception] = None
+        for model_name in models_to_try:
+            for attempt in range(4):
+                try:
+                    response = client.models.generate_content(
+                        model=model_name,
+                        contents=user_prompt,
+                        config=types.GenerateContentConfig(
+                            system_instruction=SYSTEM_PROMPT,
+                            temperature=self.temperature,
+                        ),
+                    )
+                    return (response.text or "").strip()
+                except Exception as exc:
+                    last_err = exc
+                    err_str = str(exc)
+                    if "503" in err_str or "429" in err_str or "UNAVAILABLE" in err_str:
+                        m = re.search(r"retry in (\d+(?:\.\d+)?)s", err_str, re.I)
+                        wait_sec = int(float(m.group(1))) + 2 if m else min(12, 2 ** (attempt + 1))
+                        print(f"[LLM {model_name} retry {attempt + 1}/3] {err_str[:80]}... waiting {wait_sec}s")
+                        time.sleep(wait_sec)
+                    else:
+                        raise
+            print(f"[LLM] Switching from {model_name} to fallback model...")
+
+        assert last_err is not None
+        raise last_err
